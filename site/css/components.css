@@ -1,0 +1,411 @@
+/* =============================================================================
+   COMPONENTS.CSS — Reusable UI components
+   =============================================================================
+   Each block here is a self-contained component.
+   To add a new component, add a new block at the bottom.
+   To modify a component, find its block and edit only within it.
+   ============================================================================= */
+
+
+/* -----------------------------------------------------------------------------
+   BUTTONS
+   Two variants: primary (filled) and ghost (outlined).
+   Both share base styles, then diverge via modifier classes.
+   ----------------------------------------------------------------------------- */
+
+/* Shared button base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast),
+    border-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+/* Primary — solid accent fill */
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+}
+
+.btn-primary:hover { opacity: 0.88; }
+
+/* Ghost — transparent with border */
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+
+/* -----------------------------------------------------------------------------
+   TAGS / BADGES
+   Used for tech stack labels, skill chips, and status indicators.
+   ----------------------------------------------------------------------------- */
+
+/* Base tag — used for tech stack and skills */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.tag:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* Status badge — used on project cards (e.g. "In Progress", "Academic") */
+.badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Default badge — blue accent */
+.badge-default {
+  background: rgba(79, 142, 247, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(79, 142, 247, 0.25);
+}
+
+/* In-progress badge — purple accent */
+.badge-wip {
+  background: rgba(123, 94, 167, 0.12);
+  color: var(--accent2);
+  border: 1px solid rgba(123, 94, 167, 0.25);
+}
+
+/* Success badge — green */
+.badge-success {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--success);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+
+/* -----------------------------------------------------------------------------
+   CARDS — Base card style
+   All cards (experience, project, skill group, GitHub) share this foundation.
+   ----------------------------------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  transition: border-color var(--transition-normal), transform var(--transition-normal);
+}
+
+/* Subtle lift + border highlight on hover */
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+
+/* -----------------------------------------------------------------------------
+   EXPERIENCE CARD
+   Extends .card with experience-specific layout.
+   ----------------------------------------------------------------------------- */
+.exp-card { margin-bottom: var(--space-lg); }
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.exp-role {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Date range — monospace for alignment */
+.exp-period {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-top: 0.2rem;   /* Optical alignment with the role title */
+}
+
+.exp-company {
+  font-size: 0.875rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: var(--space-lg);
+}
+
+/* Achievement list — arrows instead of bullet points */
+.exp-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.exp-highlights li {
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding-left: 1.5rem;
+  position: relative;
+  line-height: 1.65;
+}
+
+/* The → arrow marker */
+.exp-highlights li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+  top: 0.18em;            /* Optical vertical alignment */
+}
+
+.exp-highlights li strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+
+/* -----------------------------------------------------------------------------
+   PROJECT CARD
+   Extends .card with project-specific layout.
+   ----------------------------------------------------------------------------- */
+.project-card { margin-bottom: var(--space-lg); }
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.project-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.project-desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: var(--space-lg);
+  line-height: 1.65;
+}
+
+/* Flex row of tech tags */
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* Links below the tech tags */
+.project-links {
+  display: flex;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.project-links a {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: opacity var(--transition-fast), gap var(--transition-fast);
+}
+
+/* Arrow shifts right on hover for a nice effect */
+.project-links a:hover { opacity: 0.75; gap: var(--space-sm); }
+
+
+/* -----------------------------------------------------------------------------
+   SKILL GROUP CARD
+   Grid item within .skills-grid. Extends .card.
+   ----------------------------------------------------------------------------- */
+.skill-group { padding: var(--space-lg); }
+
+.skill-group-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.skill-list li {
+  font-size: 0.875rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: color var(--transition-fast);
+}
+
+.skill-list li:hover { color: var(--text); }
+
+/* Dot marker — replaces the bullet */
+.skill-list li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;           /* Prevents the dot shrinking if text wraps */
+  opacity: 0.7;
+}
+
+
+/* -----------------------------------------------------------------------------
+   GITHUB CARD
+   Clickable card that links to GitHub profile.
+   ----------------------------------------------------------------------------- */
+.github-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  text-decoration: none;
+  color: inherit;
+}
+
+.github-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  opacity: 0.75;
+  transition: opacity var(--transition-fast);
+}
+
+.github-card:hover .github-icon { opacity: 1; }
+
+.github-info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: var(--space-xs);
+}
+
+.github-info p {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+
+/* -----------------------------------------------------------------------------
+   CONTACT LINKS
+   Row of pill-shaped contact buttons in the contact section.
+   ----------------------------------------------------------------------------- */
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.contact-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.contact-link svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.contact-link:hover svg { opacity: 1; }
+
+
+/* -----------------------------------------------------------------------------
+   SCROLL INDICATOR
+   Animated down-arrow in the hero section to hint at scrollable content.
+   ----------------------------------------------------------------------------- */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.5;
+
+  /* Gentle floating animation — defined in keyframes below */
+  animation: float 2.5s ease-in-out infinite;
+}
+
+.scroll-hint svg { opacity: 0.6; }
+
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(6px); }
+}
+
+
+/* -----------------------------------------------------------------------------
+   MOBILE OVERRIDES FOR COMPONENTS
+   ----------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .card { padding: var(--space-lg); }
+  .exp-header { flex-direction: column; }
+  .project-header { flex-direction: column; }
+  .github-card { flex-direction: column; text-align: center; }
+  .github-card .github-info { text-align: center; }
+}

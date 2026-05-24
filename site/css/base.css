@@ -1,0 +1,167 @@
+/* =============================================================================
+   BASE.CSS — Reset, design tokens, typography
+   =============================================================================
+   This is the foundation layer. Change values here to retheme the entire site.
+   Think of this like your design system's source of truth.
+   ============================================================================= */
+
+
+/* -----------------------------------------------------------------------------
+   CSS CUSTOM PROPERTIES (Variables)
+   These are your design tokens — colour palette, spacing, fonts.
+   To change the accent colour across the whole site, just change --accent here.
+   ----------------------------------------------------------------------------- */
+:root {
+  /* Colours */
+  --bg:        #0a0d14;       /* Page background — deep navy black */
+  --surface:   #111827;       /* Card backgrounds — slightly lighter */
+  --surface2:  #1a2236;       /* Hover states, nested surfaces */
+  --border:    #1f2d45;       /* Subtle borders between elements */
+  --accent:    #4f8ef7;       /* Primary accent — electric blue (Kraken-inspired) */
+  --accent2:   #7b5ea7;       /* Secondary accent — purple, used for "in progress" badges */
+  --text:      #e8edf5;       /* Primary text — near white, easier on eyes than pure white */
+  --muted:     #6b7a99;       /* Secondary text — body copy, labels, descriptions */
+  --success:   #22c55e;       /* Success states — not heavily used but good to have */
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Spacing scale — use these instead of arbitrary px values */
+  --space-xs:  0.25rem;   /*  4px */
+  --space-sm:  0.5rem;    /*  8px */
+  --space-md:  1rem;      /* 16px */
+  --space-lg:  1.5rem;    /* 24px */
+  --space-xl:  2rem;      /* 32px */
+  --space-2xl: 4rem;      /* 64px */
+  --space-3xl: 6rem;      /* 96px */
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Transitions — consistent motion feel across the site */
+  --transition-fast:   0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow:   0.55s ease;
+
+  /* Max content width — keeps text readable on wide screens */
+  --max-width: 860px;
+}
+
+
+/* -----------------------------------------------------------------------------
+   RESET
+   Removes browser default styles so we start from a clean slate.
+   The * selector targets every element on the page.
+   ----------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;   /* Width/height includes padding and border — much more intuitive */
+  margin: 0;
+  padding: 0;
+}
+
+/* Allows percentage-based heights to work correctly */
+html, body { height: 100%; }
+
+/* Makes images behave like block elements and never overflow their container */
+img, svg { display: block; max-width: 100%; }
+
+/* Remove default list bullet points — we style our own */
+ul, ol { list-style: none; }
+
+/* Remove default anchor styling — we apply our own per component */
+a { color: inherit; text-decoration: none; }
+
+/* Inherit font in form elements — browsers don't do this by default */
+button, input, textarea, select { font: inherit; }
+
+
+/* -----------------------------------------------------------------------------
+   BASE STYLES
+   Global defaults applied to the document root.
+   ----------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;          /* Smooth scrolling for anchor links */
+  font-size: 16px;                  /* 1rem = 16px — base for all rem calculations */
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.7;                 /* Generous line-height improves readability */
+  -webkit-font-smoothing: antialiased;    /* Crisp text on macOS/iOS */
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* -----------------------------------------------------------------------------
+   TYPOGRAPHY SCALE
+   clamp(min, preferred, max) = fluid sizing that scales between breakpoints.
+   You don't need media queries for font sizes — clamp handles it.
+
+   Format: clamp(minimum-size, viewport-relative-size, maximum-size)
+   ----------------------------------------------------------------------------- */
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);   /* 38px → 64px depending on viewport */
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;               /* Tight tracking on large headings looks more refined */
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem); /* 26px → 35px */
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Monospace text — used for labels, code snippets, eyebrows */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+
+/* -----------------------------------------------------------------------------
+   UTILITY CLASSES
+   Small, single-purpose classes. Use these in HTML to apply quick styles.
+   ----------------------------------------------------------------------------- */
+
+/* Visually hide an element but keep it accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Highlight text — used in hero subtitle for emphasis */
+.text-highlight {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Muted text — secondary copy */
+.text-muted { color: var(--muted); }
+
+/* Accent colour text */
+.text-accent { color: var(--accent); }

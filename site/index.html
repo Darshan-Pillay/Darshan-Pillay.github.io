@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO meta tags — what Google and LinkedIn unfurls show -->
+  <title>Darshan Pillay — iOS Engineer</title>
+  <meta name="description" content="iOS engineer who owns hard problems — from auth systems serving 1M+ users to cross-functional features that drive revenue." />
+
+  <!-- Open Graph — controls how the link looks when shared on LinkedIn, Slack, etc. -->
+  <meta property="og:title"       content="Darshan Pillay — iOS Engineer" />
+  <meta property="og:description" content="iOS engineer who owns hard problems — from auth systems serving 1M+ users to cross-functional features that drive revenue." />
+  <meta property="og:type"        content="website" />
+  <!-- TODO: update og:url when the site is live -->
+  <meta property="og:url"         content="https://darshan-pillay.github.io" />
+
+  <!-- Fonts — Inter (body) + JetBrains Mono (code/labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets — order matters: base → layout → components -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       Fixed top bar. On mobile: hamburger toggles .nav-mobile overlay.
+       On desktop: inline links with scroll-based active highlighting.
+       ============================================================ -->
+  <nav>
+    <!-- Logo mark — links back to top -->
+    <a href="#hero" class="nav-logo">dp.</a>
+
+    <!-- Desktop navigation links -->
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <!-- Hamburger button — visible on mobile only (controlled via CSS) -->
+    <!-- aria-label provides accessibility text for screen readers -->
+    <button class="nav-hamburger" aria-label="Toggle navigation menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile full-screen navigation overlay -->
+  <div class="nav-mobile" role="navigation" aria-label="Mobile navigation">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+
+  <!-- ============================================================
+       HERO SECTION
+       First thing a recruiter sees. Must establish credibility in 3 seconds.
+       Positioning statement + two clear CTAs.
+       ============================================================ -->
+  <section id="hero">
+    <!-- Eyebrow — short context line above the name -->
+    <div class="hero-eyebrow">iOS Engineer · Remote · Open to Relocation</div>
+
+    <h1>Darshan Pillay</h1>
+
+    <!-- Positioning statement — the most important copy on the site -->
+    <p class="hero-sub">
+      iOS engineer who owns hard problems —
+      from <strong class="text-highlight">auth systems serving 1M+ users</strong>
+      to cross-functional features that <strong class="text-highlight">drive revenue</strong>.
+    </p>
+
+    <!-- Two CTAs: primary action (see the work) + secondary (get in touch) -->
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary">View Work</a>
+      <a href="#contact"  class="btn btn-ghost">Get in Touch</a>
+    </div>
+
+    <!-- Subtle scroll hint — animated in components.css -->
+    <div class="scroll-hint" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT SECTION
+       3-4 sentences. The story, not the CV.
+       Recruiter reads this to decide if you're worth a call.
+       ============================================================ -->
+  <section id="about">
+    <hr class="divider" />
+    <div class="section-label">About</div>
+    <h2>Engineer by craft.<br/>Mathematician by training.</h2>
+
+    <p>
+      I'm a <strong class="text-highlight">Senior-track iOS Engineer</strong> with 4.5 years building
+      a large-scale eCommerce platform serving over a million users across South Africa. My background
+      in Mathematics shapes how I approach software — I care about correctness, systems thinking,
+      and finding the elegant solution underneath a complex problem.
+    </p>
+    <p>
+      I specialise in <strong class="text-highlight">auth and identity systems</strong>, platform
+      engineering, and building features that sit at the intersection of security and UX. I'm actively
+      deepening expertise in mobile security and privacy-focused engineering, targeting roles at
+      companies building for financial freedom, privacy, and meaningful access to capital.
+    </p>
+    <p>
+      Remote-first. Open to relocation in Europe, Singapore, Hong Kong, Japan, and UAE for the right role.
+    </p>
+
+    <!-- Tech tags — quick scannable signal for technical recruiters -->
+    <div class="about-tags">
+      <span class="tag">Swift</span>
+      <span class="tag">SwiftUI</span>
+      <span class="tag">UIKit</span>
+      <span class="tag">OAuth 2.0</span>
+      <span class="tag">Sign In with Apple</span>
+      <span class="tag">Clean Architecture</span>
+      <span class="tag">TDD</span>
+      <span class="tag">Fintech</span>
+      <span class="tag">Privacy</span>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       EXPERIENCE SECTION
+       Lead with impact, not responsibilities.
+       Every bullet answers: "so what did this actually do?"
+       ============================================================ -->
+  <section id="experience">
+    <hr class="divider" />
+    <div class="section-label">Experience</div>
+    <h2>Where I've done the work.</h2>
+
+    <div class="card exp-card">
+      <div class="exp-header">
+        <span class="exp-role">iOS Engineer</span>
+        <span class="exp-period">2020 — Present</span>
+      </div>
+      <!-- TODO: Replace with company name if you're comfortable making it public -->
+      <div class="exp-company">Large-scale eCommerce Platform · South Africa · 1M+ Users</div>
+
+      <ul class="exp-highlights">
+        <li>
+          <strong>Sole architect and owner of the OAuth 2.0 authentication system.</strong>
+          Led ideation through delivery — coordinating product, backend, frontend, and CEO — to ship
+          Sign In with Apple, driving measurable improvement in sign-up conversion and customer retention.
+        </li>
+        <li>
+          <strong>Sole OAuth expert on a 7-person iOS team.</strong> Designed a robust, extensible auth
+          layer that supports social sign-in across providers and remains the foundation for all identity
+          work on the platform.
+        </li>
+        <li>
+          <strong>Incident lead during a high-stakes operational crisis.</strong> Identified a critical
+          address validation bug during a live wildfire relief campaign — diagnosed root cause, shipped
+          the fix, and managed stakeholder communication to protect public trust.
+        </li>
+        <li>
+          <strong>Introduced functional programming paradigms</strong> into the team's architecture,
+          eliminating a class of state-related bugs and improving codebase predictability.
+        </li>
+        <li>
+          Maintained platform stability at <strong>99.8%+ crash-free rate</strong> across 1M+ users.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PROJECTS SECTION
+       Show what you're building. "In Progress" is honest and signals
+       active momentum — better than an empty section.
+       ============================================================ -->
+  <section id="projects">
+    <hr class="divider" />
+    <div class="section-label">Projects</div>
+    <h2>Things I'm building.</h2>
+
+    <!-- Flagship app -->
+    <div class="card project-card">
+      <div class="project-header">
+        <!-- TODO: Add app name once decided -->
+        <span class="project-name">Privacy-First Crypto Portfolio Tracker</span>
+        <span class="badge badge-wip">In Progress</span>
+      </div>
+      <p class="project-desc">
+        A local-first iOS app for tracking crypto holdings and watchlists — built with no account
+        required and no data leaving your device. Engineered to production standards: offline-first
+        architecture, biometric auth backed by Secure Enclave, price alerts via APNs, background
+        refresh, and a CI/CD pipeline from day one.
+      </p>
+      <div class="project-tech">
+        <span class="tag">SwiftUI</span>
+        <span class="tag">Clean Architecture</span>
+        <span class="tag">async/await</span>
+        <span class="tag">Keychain</span>
+        <span class="tag">Secure Enclave</span>
+        <span class="tag">APNs</span>
+        <span class="tag">BGAppRefreshTask</span>
+        <span class="tag">SwiftData</span>
+        <span class="tag">Fastlane</span>
+        <span class="tag">GitHub Actions</span>
+      </div>
+      <div class="project-links">
+        <!-- TODO: Update href to the specific repo once created -->
+        <a href="https://github.com/Darshan-Pillay" target="_blank" rel="noopener noreferrer">
+          GitHub →
+        </a>
+      </div>
+    </div>
+
+    <!-- SVM Classifier — mathematics background signal -->
+    <div class="card project-card">
+      <div class="project-header">
+        <span class="project-name">SVM Classifier — Honours Research</span>
+        <span class="badge badge-default">Academic</span>
+      </div>
+      <p class="project-desc">
+        Built a Support Vector Machine classifier from mathematical foundations as part of
+        undergraduate honours research in Mathematics. Signals the rigour and abstract thinking
+        I bring to engineering — pattern recognition, optimisation, and systems reasoning.
+      </p>
+      <div class="project-tech">
+        <span class="tag">Python</span>
+        <span class="tag">Mathematics</span>
+        <span class="tag">Machine Learning</span>
+      </div>
+      <div class="project-links">
+        <!-- TODO: Link directly to the repo once you've made it public-friendly -->
+        <a href="https://github.com/Darshan-Pillay" target="_blank" rel="noopener noreferrer">
+          GitHub →
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SKILLS SECTION
+       Visual and scannable. Grouped by domain — not an alphabetical dump.
+       Honest — only list what you can defend in an interview.
+       ============================================================ -->
+  <section id="skills">
+    <hr class="divider" />
+    <div class="section-label">Skills</div>
+    <h2>What I work with.</h2>
+
+    <div class="skills-grid">
+
+      <div class="card skill-group">
+        <div class="skill-group-title">iOS Platform</div>
+        <ul class="skill-list">
+          <li>Swift</li>
+          <li>SwiftUI</li>
+          <li>UIKit</li>
+          <li>Combine</li>
+          <li>async/await · Actors</li>
+          <li>SwiftData · CoreData</li>
+        </ul>
+      </div>
+
+      <div class="card skill-group">
+        <div class="skill-group-title">Auth & Security</div>
+        <ul class="skill-list">
+          <li>OAuth 2.0 · PKCE</li>
+          <li>Sign In with Apple</li>
+          <li>OpenID Connect</li>
+          <li>Keychain Services</li>
+          <li>Secure Enclave</li>
+          <li>LocalAuthentication</li>
+        </ul>
+      </div>
+
+      <div class="card skill-group">
+        <div class="skill-group-title">Architecture</div>
+        <ul class="skill-list">
+          <li>Clean Architecture</li>
+          <li>MVVM</li>
+          <li>Offline-first design</li>
+          <li>Modular codebases</li>
+          <li>Functional paradigms</li>
+        </ul>
+      </div>
+
+      <div class="card skill-group">
+        <div class="skill-group-title">Craft</div>
+        <ul class="skill-list">
+          <li>TDD · Unit testing</li>
+          <li>Fastlane</li>
+          <li>GitHub Actions</li>
+          <li>APNs · Background tasks</li>
+          <li>Performance profiling</li>
+          <li>Git · Code review</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       GITHUB SECTION
+       Single clickable card. Honest context on what's there.
+       ============================================================ -->
+  <section id="github">
+    <hr class="divider" />
+    <div class="section-label">Open Source</div>
+    <h2>On GitHub.</h2>
+
+    <a href="https://github.com/Darshan-Pillay" target="_blank" rel="noopener noreferrer"
+       class="card github-card">
+      <svg class="github-icon" viewBox="0 0 24 24" fill="var(--text)" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+      </svg>
+      <div class="github-info">
+        <h3>github.com/Darshan-Pillay</h3>
+        <p>iOS portfolio app (in progress) · Mathematics research · SVM classifier</p>
+      </div>
+    </a>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT SECTION
+       Clear, human, and low-friction. No forms — just direct links.
+       ============================================================ -->
+  <section id="contact">
+    <hr class="divider" />
+    <div class="section-label">Contact</div>
+    <h2>Let's talk.</h2>
+    <p class="contact-sub">
+      Open to remote roles globally and relocation to Europe, Singapore, Hong Kong, Japan, or UAE.
+      If you're building something that matters, I'd like to hear about it.
+    </p>
+
+    <div class="contact-links">
+      <a href="mailto:darshanpillay.student@gmail.com" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        Email
+      </a>
+
+      <a href="https://github.com/Darshan-Pillay" target="_blank" rel="noopener noreferrer" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        GitHub
+      </a>
+
+      <!-- TODO: verify this URL matches your actual LinkedIn handle -->
+      <a href="https://linkedin.com/in/darshanpillay" target="_blank" rel="noopener noreferrer" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Built by Darshan Pillay · Hosted on GitHub Pages · &copy; 2026</p>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS — loaded at bottom so HTML renders before JS executes.
+       GSAP core + ScrollTrigger plugin loaded from CDN (no build step needed).
+       Our JS files come after so gsap is available as a global variable.
+       ============================================================ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/animations.js"></script>
+
+</body>
+</html>
